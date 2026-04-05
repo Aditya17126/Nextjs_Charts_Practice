@@ -1,0 +1,83 @@
+/* Sidebar.module.css */
+
+.container {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* Top logo section */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.logoText {
+  display: none;
+}
+
+/* Section */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Heading */
+.heading {
+  display: none;
+  color: #9ca3af; /* gray-400 */
+  font-weight: 300;
+  margin: 16px 0;
+}
+
+/* Link item */
+.linkItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #6b7280; /* gray-500 */
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+.linkText {
+  display: none;
+}
+
+/* Hover effect */
+.linkItem:hover {
+  background-color: #f3f4f6;
+  border-radius: 6px;
+}
+
+/* Responsive (lg) */
+/* Don’t go below this size 
+Large screen (desktop ≥ 1024px)
+Icons + text visible
+Left aligned
+Looks like a proper sidebar
+*/
+@media (min-width: 1024px) {
+  .logo {
+    justify-content: flex-start;
+  }
+
+  .logoText {
+    display: block;
+  }
+
+  .heading {
+    display: block;
+  }
+
+  .linkItem {
+    justify-content: flex-start;
+  }
+
+  .linkText {
+    display: block;
+  }
+}
