@@ -40,6 +40,13 @@ export const LineChart = ({ data, labels }: LineChartProps) => {
         backgroundColor: 'rgba(75, 192, 192, 0.2)',
         tension: 0.3, // Adds a slight curve to the line
       },
+      {
+        label: 'Yearly Users',
+        data: [10, 20, 30, 40, 50, 60],
+        borderColor: 'rgba(255, 99, 132, 1)',
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        tension: 0.3, // Adds a slight curve to the line
+      },
     ],
   };
 

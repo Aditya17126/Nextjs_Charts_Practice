@@ -1,0 +1,371 @@
+.mainContainer{
+  box-sizing: border-box;
+  width: 100%;
+  height : auto;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.headerContainer{
+    width: 100%;
+}
+.pageTitle {
+    font-size: 30px;
+    font-weight: 500;
+    color: #0F639C;
+}
+
+.bgCard{
+    background-color: #fff;
+    border-radius: 10px;
+    padding : 15px;
+    box-shadow: 0px 8px 32px #00000014;
+    border: 1px solid #00000014;
+    margin-top: 20px;
+}
+
+.usersTableHeader{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+}
+.usersTableHeader h2{
+    font-size: 24px;
+    font-weight: 500;
+    color: black;
+}
+.tableControls{
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.searchBox{
+    display: flex;
+    align-items: center;
+    border: 1px solid #00000014;
+    position: relative;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+.searchBox svg{
+    position: absolute;
+    left: 10px;
+    color: #000000;
+    height: 15px;
+    width: 15px;
+}
+.searchBox input{
+    padding: 6px 5px 6px 35px;
+    font-size: 0.9rem;
+    width: 150px
+}
+.searchBox input:focus{
+    outline: none;
+}
+
+.buttonsContainer{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.searchButton{
+    display: flex;
+    /* white-space: nowrap; */
+    align-items: center;
+    border: 1px solid #00000014;
+    border-radius: 10px;
+    background-color: #165782f2;
+    padding: 5px 15px ;
+    color: #F8F9FE;
+    cursor: pointer;
+    font-size: 0.9rem;
+    gap:8px;
+}
+
+.searchButton svg{
+    height: 15px;
+    width: 15px;
+}
+
+.tableContainer{
+    max-height: 80vh;
+    border: 1px solid #00000014;
+    overflow-x: auto;
+    border-radius: 12px;
+    margin-top: 20px;
+    overflow-y: scroll;
+}
+
+/* Scrollbar styling */
+.tableContainer::-webkit-scrollbar{
+    width: 6px;
+    height: 6px;
+}
+/* The background path where scrollbar moves */
+.tableContainer::-webkit-scrollbar-track{  
+    background-color: #f1f1f1;
+}
+/* The moving part of the scrollbar */
+.tableContainer::-webkit-scrollbar-thumb{
+    background-color:  #cbd5e0;
+    border-radius: 5px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover{
+    background-color: #94a3b8;
+}
+
+.usersTable{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    font-size: 0.9rem;
+}
+
+.usersTable th{
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #00000014;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #2d3748;
+    font-size: 0.85rem;
+    position: sticky;
+    top:0;
+    z-index: 10;
+    background-color: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.usersTable td{
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.actionsCell{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width:auto
+}
+
+.editButton,
+.deleteButton,
+.resetPasswordButton{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  border: 1px solid  rgba(94, 106, 172, 0.2);
+}
+
+.editButton svg,
+.deleteButton svg,
+.resetPasswordButton svg{
+  height: 15px;
+  width: 15px;
+}
+
+.editButton{
+  background-color: rgba(94, 106, 172, 0.1);
+  color: #226a96;
+}
+
+.deleteButton{
+  background-color: rgba(94, 106, 172, 0.1);
+  color: #226a96;
+}
+
+.resetPasswordButton{
+  background-color: rgba(94, 106, 172, 0.1);
+  color: #226a96;
+}
+
+#userModal{
+    position: fixed;
+    top: 0;
+    left:0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;  
+    /* border: 1px solid red; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease-in-out;
+    
+}
+
+.modalContent{
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    background: #fff;
+    margin: 16px;
+    padding: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 12px;
+    min-width: calc(100% - 32px);
+    max-height: calc(100% - 20px);
+}
+.modalHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.modalTitle{
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #0f639c;;
+}
+.closeButton{
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+
+}
+.closeButton svg{
+    height: 15px;
+    width: 15px;
+}
+.closeButton:hover{
+    color: red;
+    background-color: #f8fafc;
+    transform: rotate(90deg);
+}
+
+.modalBody{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+.permissionsContainer{
+    display: grid;
+    grid-template-columns: repeat(3 , 1fr);
+    gap: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #f8fafc;
+}
+.permissionCheckbox{
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.formInfo{
+   background: #f8f9fa;
+   border-radius: 10px;
+   padding: 15px;
+   /* margin: 10px 0; */
+}
+
+.formGroup{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.formGroup label{
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #2d3748;
+}
+.formGroup input{
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+.formGroup input:focus{
+    outline: none;
+    border-color: #0f639c;
+    box-shadow: 6px 6px 10px #e2e8f0;
+
+}
+
+.modalFooter{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 5px;
+    border-top: 1px solid #e2e8f0;
+}
+.buttonContainer{
+    display: flex;
+    gap: 10px;
+}
+
+.cancelButton{
+    background-color: transparent;
+    border: 1px solid #e2e8f0;
+    padding: 5px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.cancelButton:hover{
+    background-color: #f8fafc;
+    border-color: #0f639c;
+    color: #0f639c;
+}
+.saveButton{
+    background-color: #0f639c;
+    border: 1px solid #0f639c;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+.saveButton:hover{
+    background-color: #0b4f7a;
+    border-color: #0b4f7a;
+}
+
+@media (min-width: 768px){
+    .bgCard{
+        padding: 40px;
+    }
+    .usersTableHeader{
+        flex-direction: row;
+    }
+    .tableControls{
+        flex-direction: row;
+    }
+    .buttonsContainer{
+        flex-direction: row;
+    }
+    .modalContent{
+        width: 100%;
+        padding: 24px;
+        min-width: 320px !important;
+        max-width: 700px !important;
+    }
+}

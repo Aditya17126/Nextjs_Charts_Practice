@@ -1,0 +1,49 @@
+/* ===========================
+   Dashboard Layout
+   =========================== */
+.dashboard-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-navbar {
+  width: 100%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.dashboard-sidebar-wrapper {
+  background: #f8fafc;
+}
+
+.dashboard-content {
+  flex: 1;
+  background: #f8fafc;
+  overflow-y: auto;
+  max-height: 90dvh;
+}
+
+/* ===========================
+   Mobile (≤ 640px)
+   The sidebar is now a fixed drawer, so the
+   wrapper that reserves space for it should collapse.
+   =========================== */
+@media (max-width: 640px) {
+  .dashboard-sidebar-wrapper {
+    /* Don't reserve any width for the sidebar on mobile;
+       it renders as a fixed-position drawer instead */
+    width: 0;
+    overflow: visible; /* allow the fixed drawer to render outside */
+  }
+
+  .dashboard-content {
+    max-height: calc(100dvh - 60px); /* account for navbar height */
+  }
+}

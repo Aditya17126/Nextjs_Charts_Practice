@@ -17,11 +17,11 @@ const AdminPage = () => {
           <h1 className="page-title">Admin Dashboard</h1>
         </div>
          {/* User Cards */}
-         <div className='flex gap-5'>
+         {/* <div className='flex gap-5'>
             <UserCard/>
             <UserCard/>
             <UserCard/>
-         </div>
+         </div> */}
 
          {/* Charts Section */}
          <div className="flex gap-5 mt-10">

@@ -1,0 +1,389 @@
+.mainContainer{
+  box-sizing: border-box;
+  width: 100%;
+  height : auto;
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.pageHeader{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pageTitle{
+    font-size: 25px;
+    font-weight: 600;
+    border-bottom: 3px solid #c3d7e5;
+    color: #040505;
+}
+
+.addButton{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 15px;
+    background-color: #165782f2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.bgCard{
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 8px 32px #00000014;
+    border: 1px solid #00000014;
+    margin-top: 20px;
+}
+
+.usersTableHeaders{
+    margin: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.usersTableHeaderLeft{
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    background-color: #f8fafc;
+    border: 1px solid #00000014;
+    border-radius: 5px;
+    gap: 10px;
+    width: 100%;
+}
+
+.usersTableHeaderLeft svg{
+    position: absolute;
+    height: 17px;
+    width: auto;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.usersTableHeaderLeft input{
+    padding: 10px 30px;
+    border-radius: 5px;
+    font-size: 12px;
+    outline: none;
+}
+.usersTableHeaderLeft:focus-within{
+    box-shadow: 0px 0px 4px #0f92ea;
+}
+
+.usersTableHeaderRight{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    
+}
+.filterButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 5px;
+    width: 50px;
+    background-color: #f8fafc;
+    cursor: pointer;
+}
+
+.usersTableHeaderRight svg{
+    height: 25px;
+    width: auto;
+}
+
+.modalOverlay{
+    position: fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modalContent{
+    background-color: #fff;
+    border-radius: 10px;
+    padding : 20px;
+    box-shadow: 0px 8px 32px #00000014;
+    border: 1px solid #00000014;
+    width: calc(100% - 30px);
+}
+
+.modalHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f92ea;
+
+}
+.modalHeader h3{
+    font-size: 20px;
+    font-weight: 500;
+}
+.modalHeader button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 5px;
+    width: 50px;
+    cursor: pointer;
+}
+
+.filterSection{
+  display: flex;
+  flex-direction: column;
+  margin: 15px 0px;
+}
+.filterSection label{
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.filterSection input{
+    padding: 10px;
+    border: 1px solid #00000014;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+.filterSection input:focus{
+    outline: none;
+    border-color: #0f92ea;
+    box-shadow: 0px 0px 4px #0f92ea;
+}
+.filterSection select{
+    padding: 10px;
+    border: 1px solid #00000014;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+.filterSection select:focus{
+    outline: none;
+    border-color: #0f92ea;
+    box-shadow: 0px 0px 4px #0f92ea;
+}
+.modalActions{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+.modalActions button{
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #0f92ea;
+    color: white;
+    border: none;
+}
+.usersTableContainer{
+    border: 1px solid #00000014;
+    width: 100%;
+    overflow: auto;
+}   
+
+.usersTableContainer table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+.usersTableContainer th{
+    padding: 10px 15px;
+    background-color: #f8fafc;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7b8a9e;
+}
+
+.usersTableBody tr{
+    border-bottom: 1px solid #00000014;
+}
+.usersTableBody tr:last-child{
+    border-bottom: none;
+}
+.usersTableBody td{
+    padding: 20px;
+}
+
+
+.nameCell,
+.contactCell{
+    display: flex;
+    flex-direction: column;
+}
+.userName{
+    font-size: 14px;
+    font-weight: 500;
+}
+.userSubText{
+    font-size: 10px;
+    color: #a1afc1;
+}
+
+.userEmail{
+    font-size: 12px;
+}
+
+
+.roleBadge{
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #f1f5f9;
+    color: #22435f;
+}
+
+.statusBadge{
+    /* display: inline-block; */
+    padding: 5px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.statusBadgeContainer{
+    display: inline-flex;
+    align-items: center;
+    border-radius: 15px;
+    padding: 0 10px;
+}
+.dot{
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+}
+.dot.active{
+    background-color: #11659c;
+}
+.dot.pending{
+    background-color: #B2C9E4;
+}
+.dot.suspended{
+    background-color: #ba1a1a;
+}
+.statusBadge.active{
+    color: #11659c;
+    font-weight: 500;
+}
+.statusBadge.pending{
+    color: #325c7e;
+    font-weight: 500;
+}
+.statusBadge.suspended{
+    color: #ba1a1a;
+    font-weight: 500;   
+}
+.statusBadgeContainer.active{
+    background-color: #eff6ff;
+}
+.statusBadgeContainer.pending{
+    background-color: #f1f5f9;
+}
+.statusBadgeContainer.suspended{
+    background-color: #ffdad6;
+}
+.actionButtons{
+    display: flex;
+    gap: 10px;
+}
+.editButton,
+.deleteButton{
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    border: none;
+}
+.editButton{
+    color: #717d8e;
+}
+.deleteButton{
+    color: #717d8e;
+}
+
+.editButton svg{
+    width: 20px;
+    height: auto;
+}
+.deleteButton svg{
+    width: 20px;
+    height: auto;
+}
+.usersTableFooter{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    overflow: auto;
+    white-space: nowrap;
+
+}
+.usersTableFooterLeft{
+    font-size: 12px;
+    color: #7b8a9e;
+}
+.usersTableFooterRight{
+    display: flex;
+    gap: 10px;
+}
+.usersTableFooterButton{
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    border: none;
+}
+.usersTableFooterButton:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.paginatedButton{
+    background: #0f639c;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 320px){
+    .usersTableHeaders{
+        flex-direction: column;
+    }
+}
+@media (min-width: 425px){
+    .pageHeader{
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .modalContent{
+        max-width: 400px;
+    }
+    .usersTableContainer th{
+        padding: 10px;
+    }
+}

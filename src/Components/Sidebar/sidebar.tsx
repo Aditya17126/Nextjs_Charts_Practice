@@ -45,27 +45,29 @@ const Sidebar = () => {
 
       {/* Sidebar Items */}
       <div className={styles.container}>
-        {sidebarItems.map((heading) => (
-          <div className={styles.section} key={heading.title}>
-            <span className={styles.heading}>{heading.title}</span>
+        {
+          sidebarItems.map((heading) => (
+            <div className={styles.section} key={heading.title}>
+              <span className={styles.heading}>{heading.title}</span>
 
-            {heading.items.map((item) => (
-              <Link
-                href={item.href}
-                key={item.label}
-                className={styles.linkItem}
-              >
-                <Image
-                  src={item.icon}
-                  alt={item.label}
-                  width={20}
-                  height={20}
-                />
-                <span className={styles.linkText}>{item.label}</span>
-              </Link>
-            ))}
-          </div>
-        ))}
+              {heading.items.map((item) => (
+                <Link
+                  href={item.href}
+                  key={item.label}
+                  className={styles.linkItem}
+                >
+                  <Image
+                    src={item.icon}
+                    alt={item.label}
+                    width={20}
+                    height={20}
+                  />
+                  <span className={styles.linkText}>{item.label}</span>
+                </Link>
+              ))}
+            </div>
+          ))
+        }
       </div>
     </>
   );

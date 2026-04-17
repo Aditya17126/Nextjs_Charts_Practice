@@ -1,0 +1,10 @@
+.flatPickr{
+    padding: 10px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 280px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #333;
+}

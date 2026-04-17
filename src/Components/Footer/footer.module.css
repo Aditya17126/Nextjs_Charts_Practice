@@ -1,0 +1,20 @@
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer p {
+    color: #999999;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.footerHr {
+    /* border: none; */
+    border-top: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+    width: 100%;
+}

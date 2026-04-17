@@ -1,0 +1,236 @@
+
+.sidebar {
+    width: 250px;
+    transition: width 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #f8fafc;
+}
+
+
+.sidebarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding:20px 15px ;
+}
+
+.profileName {
+    font-size: 12px;
+    color: #000009;
+    font-weight: 600;
+}
+.profileRole {
+    font-size: 12px;
+    color: #566882;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.sidebarContent {
+    flex: 1;
+}
+.sidebarContent ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.sidebarContent li {
+    width: 100%;
+    padding: 10px 0px 10px 6px;
+}
+.sidebarContentItem {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+}
+.sidebarContentIcon > svg {
+    height: auto;
+    width: 20px;
+    fill: #475569;
+    stroke: #475569;
+}
+.sidebarContentItem.active {
+    background-color: #ecf2f7;
+    width: 100%;
+    color: #004a91;
+    padding: 10px;
+    box-shadow: -12px 0px 0px -1px #004a91;
+}
+.sidebarContentIcon.active > svg {
+    fill: #004a91;
+    stroke: #004a91;
+}
+.sidebarContentText {
+    opacity: 1;
+    font-size: 14px;
+    text-wrap: nowrap;
+    transition: opacity 0.2s ease;
+    color: #193956;
+    font-weight: 500;
+}
+.sidebarContentText.active {
+    color: #004a91;
+}
+
+.sidebarFooter {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid #1f2937;
+    border-radius: 100px;
+    align-self: center;
+    margin-top: auto;
+    margin-bottom: 30px;
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+.sidebar.collapsed .sidebarContentIcon > svg {
+    width: 20px;
+    height: auto;
+}
+.sidebar.collapsed .sidebarContentText {
+    display: none;
+    opacity: 0;
+}
+.sidebar.collapsed .profileContents {
+    display: none;
+    opacity: 0;
+}
+.sidebar.collapsed .sidebarContentItem {
+    justify-content: center;
+}
+
+.hamburgerBtn {
+    display: none; /* hidden on desktop */
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 100;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    transition: background 0.2s;
+    color: #1f2937;
+    line-height: 0;
+}
+.hamburgerBtn:hover {
+    background: #f3f4f6;
+}
+
+
+.drawerCloseBtn {
+    display: none; /* hidden on desktop */
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #1f2937;
+    padding: 4px;
+    border-radius: 6px;
+    line-height: 0;
+    transition: background 0.2s;
+}
+.drawerCloseBtn:hover {
+    background: #f3f4f6;
+}
+
+/* ===========================
+   OVERLAY (mobile only)
+   =========================== */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    /* z-index: 999; */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.overlayVisible {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+/* ===========================
+   MOBILE STYLES (≤ 640px)
+   =========================== */
+@media (max-width: 640px) {
+    /* Show the hamburger button */
+    .hamburgerBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Show the close button inside the drawer */
+    .drawerCloseBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Show the overlay layer */
+    .overlay {
+        display: block;
+    }
+
+    /* Sidebar becomes a fixed drawer */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100dvh;
+        width: 260px;
+        z-index: 99;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: none;
+        background: white;
+    }
+
+    /* When drawer is open */
+    .sidebar.mobileOpen {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* On mobile, always show full sidebar (not collapsed icon-only) */
+    .sidebar.mobileOpen.collapsed {
+        width: 260px;
+    }
+    .sidebar.mobileOpen.collapsed .sidebarContentText {
+        display: inline;
+        opacity: 1;
+    }
+    .sidebar.mobileOpen.collapsed .profileContents {
+        display: block;
+        opacity: 1;
+    }
+    .sidebar.mobileOpen.collapsed .sidebarContentItem {
+        justify-content: flex-start;
+    }
+
+    /* Hide the desktop collapse/expand toggle on mobile */
+    .sidebarFooter {
+        display: none;
+    }
+}

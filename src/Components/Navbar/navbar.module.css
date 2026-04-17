@@ -1,86 +1,20 @@
-.mainContainer{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px;
+.logo{
+  /* object-fit: contain; */
+  width: 90px;
+  height: auto;
 }
-.searchContainer{
+.navbar { 
+  margin-bottom: 0px;
   display: flex;
-  flex-direction: row;
-  gap: 10px;
-  align-items: center;
-  border: 2px solid black ;
-  border-radius: 20px;
-  width: 30%;
-  padding: 10px;
-}
-
-.rightSection{
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.iconContainer{
-  /* border: 2px solid red; */
-  background-color: white;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  height : 10vh;
   position: relative;
+  /* background-color: red; */
+  justify-content: flex-end;
 }
 
-.notificationBadge{
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 20px;
-  height: 20px;
-  background-color: #a855f7;
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-}
 
-.userInfo {
-  display: flex;
-  flex-direction: column;
-}
-
-.userName {
-  font-size: 12px; /* text-xs */
-  line-height: 12px; /* leading-3 */
-  font-weight: 500;
-}
-
-.userRole {
-  font-size: 10px; /* text-[10px] */
-  color: #6b7280; /* gray-500 */
-  text-align: right;
-}
-
-.avatar {
-  border-radius: 50%;
-}
-
-@media (max-width: 450px){
-  .mainContainer{
-    flex-direction: column;
-    gap: 10px;
+@media (min-width :640px) {
+  .navbar {
+    justify-content: flex-start;
   }
-  .searchContainer{
-    width: 100%;
-  }
-  .rightSection{
-    width: 100%;
-    justify-content: center;
-  }
-
 }

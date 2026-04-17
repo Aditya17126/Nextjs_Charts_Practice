@@ -1,0 +1,100 @@
+.cardMainContainer{
+ border-radius: 10px;
+ box-shadow: 0 -5px 0px -1px #0e639c;
+ background-color: white;
+ padding: 20px;
+ width: auto;
+}
+.cardHeader{
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+.cardHeaderIcon{
+    background-color: #e7f5ff;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20%;
+}
+.cardHeaderIcon svg{
+    fill: #0e639c;
+    stroke: #0e639c;
+}
+.cardTitle{
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.cardBody{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: auto;
+}
+.cardBody::-webkit-scrollbar{
+    display: none;
+}
+.cardStats{
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin-top: 20px;
+}
+.cardStatsVal1{
+  font-size: 20px;
+  color: #1f5070;
+  font-weight: 600;
+}
+.cardStatsVal2{
+  font-size: 20px;
+  color: #1d2939;
+  font-weight: 600;
+}
+.cardStats p{
+    color: #c0c4c7;
+    font-weight: 300;
+}
+.cardChart{
+    width: 160px;
+    height: auto;
+}
+.cardLegend{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.cardLegendItem{
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    gap: 10px;
+    border-radius: 5px;
+    box-shadow: -3px 0px 0px -1px #0e7fcbf2;
+    background-color: #f9fafc;
+}
+
+.cardLegendItem h4{
+    font-size: 12px;
+    font-weight: 500;
+}
+
+@media (min-width: 480px) {
+    .cardStats{
+        flex-direction: column;
+        gap: 10px;
+    }
+    .cardLegend{
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .cardBody{
+        flex-direction: column;
+    }
+    
+}
