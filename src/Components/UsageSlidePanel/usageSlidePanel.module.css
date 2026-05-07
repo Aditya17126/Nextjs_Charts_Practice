@@ -1,0 +1,30 @@
+/* ── Usage Slide Panel ── */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.topRow {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.topCard {
+  flex: 1;
+  min-width: 0;
+}
+
+.bottomRow {
+  width: 100%;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .topRow {
+    flex-direction: column;
+  }
+}

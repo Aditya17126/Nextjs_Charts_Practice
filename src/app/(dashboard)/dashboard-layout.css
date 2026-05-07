@@ -25,7 +25,7 @@
 
 .dashboard-content {
   flex: 1;
-  background: #f8fafc;
+  background: #f0f4f8;
   overflow-y: auto;
   max-height: 90dvh;
 }

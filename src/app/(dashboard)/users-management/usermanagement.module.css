@@ -4,7 +4,7 @@
   height : auto;
   display: flex;
   flex-direction: column;
-  padding: 25px;
+  padding: 20px;
 }
 
 .pageHeader{
@@ -26,13 +26,19 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 10px 15px;
-    background-color: #165782f2;
+    padding: 10px 10px;
+    background-color: #0f639c;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
+    white-space: nowrap;
+}
+
+.addButton svg{
+    width: 15px;
+    height: auto;
 }
 
 .bgCard{
@@ -46,7 +52,7 @@
 .usersTableHeaders{
     margin: 15px;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 20px;
@@ -55,15 +61,17 @@
 .usersTableHeaderLeft{
     display: flex;
     flex-direction: row;
-    position: relative;
-    background-color: #f8fafc;
-    border: 1px solid #00000014;
-    border-radius: 5px;
     gap: 10px;
     width: 100%;
 }
+.searchContainer{
+    background-color: #f8fafc;
+    border: 1px solid #00000014;
+    border-radius: 5px;
+    position: relative;
+}
 
-.usersTableHeaderLeft svg{
+.searchContainer svg{
     position: absolute;
     height: 17px;
     width: auto;
@@ -72,24 +80,37 @@
     transform: translateY(-50%);
 }
 
-.usersTableHeaderLeft input{
+.searchContainer input{
     padding: 10px 30px;
     border-radius: 5px;
     font-size: 12px;
     outline: none;
+    /* width: -webkit-fill-available; */
 }
-.usersTableHeaderLeft:focus-within{
+.searchContainer:focus-within{
     box-shadow: 0px 0px 4px #0f92ea;
+}
+.searchButtonContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #0f639c;
+    cursor: pointer;
+}
+.searchButtonContainer button{
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .usersTableHeaderRight{
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    
 }
-.filterButton{
+/* .filterButton{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -98,12 +119,7 @@
     width: 50px;
     background-color: #f8fafc;
     cursor: pointer;
-}
-
-.usersTableHeaderRight svg{
-    height: 25px;
-    width: auto;
-}
+} */
 
 .modalOverlay{
     position: fixed;
@@ -145,7 +161,7 @@
     justify-content: center;
     padding: 10px;
     border-radius: 5px;
-    width: 50px;
+    width: 40px;
     cursor: pointer;
 }
 
@@ -194,7 +210,7 @@
     border-radius: 5px;
     font-size: 14px;
     cursor: pointer;
-    background-color: #0f92ea;
+    background-color: #0f639c;
     color: white;
     border: none;
 }
@@ -373,8 +389,11 @@
     .usersTableHeaders{
         flex-direction: column;
     }
+    .mainContainer{
+        padding: 10px;
+    }
 }
-@media (min-width: 425px){
+@media (min-width: 426px){
     .pageHeader{
         flex-direction: row;
         justify-content: space-between;
@@ -382,8 +401,11 @@
     }
     .modalContent{
         max-width: 400px;
-    }
+    }   
     .usersTableContainer th{
-        padding: 10px;
+        padding: 20px;
+    }
+    .usersTableHeaders{
+        flex-direction: row;
     }
 }

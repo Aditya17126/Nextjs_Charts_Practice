@@ -1,17 +1,20 @@
 .logo{
   /* object-fit: contain; */
-  width: 90px;
+  width: 100px;
   height: auto;
 }
 .navbar { 
   margin-bottom: 0px;
   display: flex;
-  height : 10vh;
+  height : 7vh;
   position: relative;
   /* background-color: red; */
   justify-content: flex-end;
 }
-
+.navbar img{
+  object-fit: contain;
+  margin: 10px;
+}
 
 @media (min-width :640px) {
   .navbar {

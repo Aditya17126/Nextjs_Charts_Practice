@@ -17,6 +17,7 @@ const UserManagement = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isEditOpen , setIsEditOpen] = useState(false);
   const [isDeleteOpen , setIsDeleteOpen] = useState(false);
+  const [addUserModal , setAddUserModal] = useState(false);
   const [users, setUsers] = useState<User[]>([]);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -29,7 +30,7 @@ const UserManagement = () => {
     { header: 'NAME', key: "name" },
     { header: 'CONTACT DETAILS', key: "contactDetails" },
     { header: 'ROLE', key: "role" },
-    { header: 'STATUS', key: "status" },
+    // { header: 'STATUS', key: "status" },
     { header: 'ACTIONS', key: "actions" },
   ]
 
@@ -112,22 +113,24 @@ const UserManagement = () => {
       <div className={styles.mainContainer}>
         <div className={styles.pageHeader}>
           <h1 className={styles.pageTitle}>User Management</h1>
-          <button className={styles.addButton}>
-            <Plus />
-            Add User
-          </button>
         </div>
 
         <div className={styles.bgCard}>
           <div className={styles.usersTableHeaders}>
             <div className={styles.usersTableHeaderLeft}>
-              <Search />
-              <input type="text" placeholder='Filter by name, email or phone...' id='search' />
+              <div className={styles.searchContainer}>
+                <Search />
+                <input type="text" placeholder='Filter by name, email or phone...' id='search' />
+              </div>
+              <div className={styles.searchButtonContainer}>
+                <button className={styles.searchButton}>Search</button>
+              </div>
             </div>
             <div className={styles.usersTableHeaderRight}>
-              <div className={styles.filterButton} onClick={() => setIsFilterOpen(!isFilterOpen)}>
-                <ListFilter />
-              </div>
+              <button className={styles.addButton} onClick={() => setAddUserModal(!addUserModal)}>
+                <Plus />
+                Add User
+              </button>
             </div>
           </div>
           <div className={styles.usersTableContainer}>
@@ -144,7 +147,6 @@ const UserManagement = () => {
               <tbody className={styles.usersTableBody}>
                 {/* Users Body */}
                 {
-
                   currentUsers.map((user) => (
                     <tr key={user.id}>
                       <td>
@@ -162,12 +164,12 @@ const UserManagement = () => {
                       <td>
                         <span className={styles.roleBadge}>{user.role}</span>
                       </td>
-                      <td>
+                      {/* <td>
                         <div className={`${styles.statusBadgeContainer} ${styles[user.status.toLowerCase()]}`}>
                           <span className={`${styles.dot} ${styles[user.status.toLowerCase()]}`}></span>
                           <span className={`${styles.statusBadge} ${styles[user.status.toLowerCase()]}`}>{user.status.toUpperCase()}</span>
                         </div>
-                      </td>
+                      </td> */}
                       <td>
                         <div className={styles.actionButtons}>
                           <button className={styles.editButton} onClick={() => {setSelectedUser(user); setIsEditOpen(true)}}><Pencil /></button>
@@ -195,7 +197,7 @@ const UserManagement = () => {
                     return <span key={idx} className={styles.dots}>...</span>
                   }
                   return (
-                    <button className={styles.paginatedButton} key={idx} onClick={() => setCurrentPage(page)}
+                    <button className={styles.paginatedButton} key={idx} onClick={() => setCurrentPage(page as number)}
                       style={{ backgroundColor: currentPage === page ? "#0f639c" : "#ffffff", color: currentPage === page ? "#ffffff" : "#415976" }}
                     >{page}</button>
                   )
@@ -220,6 +222,11 @@ const UserManagement = () => {
         isDeleteOpen && selectedUser && (
           <DeleteModal onClose={() => setIsDeleteOpen(false)} user={selectedUser} setUsers={setUsers}/>
         )
+      }
+      {
+         addUserModal && (
+          <AddUserModal onClose={() => setAddUserModal(!addUserModal)} setUsers={setUsers}/>
+         )
       }
     </>
   )
@@ -332,7 +339,79 @@ const DeleteModal = ({onClose, user, setUsers}: {onClose: () => void, user: User
         </div>
 
         <div className={styles.modalActions}>
-          <button onClick={() => {setUsers(prev => prev.filter(u => u.id !== user.id)); onClose();}}>Apply</button>
+          <button onClick={onClose}>Cancel</button>
+          <button onClick={() => {setUsers(prev => prev.filter(u => u.id !== user.id)); onClose();}}>Delete</button>
+        </div>
+
+      </div>
+    </div>
+  )
+}
+
+const AddUserModal = ({onClose , setUsers}: {onClose: () => void}) =>{
+ const [formData , setFormData] = useState({
+   name : "",
+   email: "",
+   phone :"",
+   role : "Viewer",
+   status : "Active"
+ })
+ const handleApply = () =>{
+   console.log("formData",formData);
+   if(!formData.name || !formData.email || !formData.phone || !formData.role || !formData.status){
+    alert("Please fill all the fields");
+    return;
+   }
+   const newUser = {
+    ...formData,
+    id: Date.now(),
+   }
+   setUsers(prev => [...prev, newUser]); 
+   onClose(); 
+ }
+  return (
+    <div className={styles.modalOverlay}>
+      <div className={styles.modalContent}>
+        <div className={styles.modalHeader}>
+          <h3>Add User</h3>
+          <button onClick={onClose}><X /></button>
+        </div>
+
+        <div className={styles.filterSection}>
+          <label>Name</label>
+          <input type="text" placeholder='Name' value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})}/>
+        </div>
+
+        <div className={styles.filterSection}>
+          <label>Email</label>
+          <input type="text" placeholder='Email' value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})}/>
+        </div>
+
+        <div className={styles.filterSection}>
+          <label>Phone</label>
+          <input type="text" placeholder='Phone' value={formData.phone} onChange={(e) => setFormData({...formData , phone:e.target.value})}/>
+        </div>
+
+        <div className={styles.filterSection}>
+          <label>Role</label>
+          <select value={formData.role} onChange={(e) => setFormData({...formData, role: e.target.value})}>
+            <option>Super Admin</option>
+            <option>Operator</option>
+            <option>Viewer</option>
+          </select>
+        </div>
+
+        <div className={styles.filterSection}>
+          <label>Status</label>
+          <select value={formData.status} onChange={(e) => setFormData({...formData, status: e.target.value})}>
+            <option>Active</option>
+            <option>Pending</option>
+            <option>Suspended</option>
+          </select>
+        </div>
+
+        <div className={styles.modalActions}>
+          <button onClick={()=> handleApply()}>Apply</button>
         </div>
 
       </div>

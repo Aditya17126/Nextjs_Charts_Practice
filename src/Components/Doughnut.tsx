@@ -8,19 +8,19 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 interface DoughnutChartProps {
     data: number[];
     labels: string[];
+    colors?: string[];
 }
 
-export const DoughnutChart = ({data , labels} : DoughnutChartProps) =>{
+export const DoughnutChart = ({data , labels, colors} : DoughnutChartProps) =>{
   
     const chartData = {
         labels : labels,
         datasets : [
             {
                 data : data,
-                backgroundColor : [
+                backgroundColor : colors || [
                     '#0e639c',
                     '#b7daf099',
-                    
                 ],
                 borderWidth : 1,
             }
@@ -31,7 +31,7 @@ export const DoughnutChart = ({data , labels} : DoughnutChartProps) =>{
         responsive : true,
         plugins : {
             legend : {
-                position : 'top' as const,
+                display : false,
             },
             tooltip : {
                 enabled : true,
